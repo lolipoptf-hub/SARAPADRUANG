@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สารพัดเรื่อง โดย อภิชญา</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#8b5cf6', // Violet 500
+                        secondary: '#ec4899', // Pink 500
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(to right, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Title -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <span class="text-2xl font-bold gradient-text"><i class="fa-solid fa-book-open-reader mr-2 text-primary"></i>สารพัดเรื่อง</span>
+                    <span class="ml-2 text-sm text-slate-500 font-medium hidden sm:inline-block">โดย อภิชญา</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center" id="desktop-menu-container">
+                    <a href="#" class="text-primary font-medium hover:text-secondary transition duration-150">หน้าแรก</a>
+                    <a href="#" class="text-slate-600 hover:text-primary transition duration-150">บทความ</a>
+                    <div id="auth-desktop-section" class="flex items-center space-x-4">
+                        <!-- ปุ่มจะถูกจัดการด้วย JavaScript อัตโนมัติ -->
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-500 hover:text-primary focus:outline-none" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg pb-4 z-40">
+            <a href="#" class="block px-4 py-3 text-primary font-medium hover:bg-slate-50">หน้าแรก</a>
+            <a href="#" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary">บทความ</a>
+            <div id="auth-mobile-section" class="border-t border-slate-100 mt-2 pt-2">
+                <!-- ปุ่มจะถูกจัดการด้วย JavaScript อัตโนมัติ -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 space-y-16">
+
+        <!-- Search Section -->
+        <section class="text-center py-12 px-4 bg-white rounded-3xl shadow-sm border border-slate-100">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4 text-slate-800">ค้นหาเรื่องที่คุณสนใจ</h1>
+            <p class="text-slate-500 mb-8">อ่านเพลินๆ กับบทความหลากหลายแนวจากเรา</p>
+            
+            <div class="max-w-xl mx-auto relative">
+                <input type="text" id="search-input" placeholder="พิมพ์คำค้นหา เช่น ผี, ตลก, นิทาน..." 
+                    class="w-full pl-6 pr-14 py-4 rounded-full border-2 border-slate-200 focus:border-primary focus:outline-none focus:ring-0 text-lg transition-colors">
+                <button onclick="handleSearch()" class="absolute right-2 top-2 bottom-2 bg-primary hover:bg-violet-600 text-white w-12 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Popular Categories -->
+        <section>
+            <h2 class="text-2xl font-bold mb-6 flex items-center text-slate-800">
+                <i class="fa-solid fa-book-bookmark text-yellow-500 mr-3"></i> หมวดหมู่ยอดนิยม
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <!-- Category 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center card-hover transition-all cursor-pointer" onclick="showMessage('กำลังเปิดหมวดหมู่: ตลก')">
+                    <div class="text-4xl mb-3">😂</div>
+                    <h3 class="font-semibold text-slate-700">ตลก</h3>
+                </div>
+                <!-- Category 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center card-hover transition-all cursor-pointer" onclick="showMessage('กำลังเปิดหมวดหมู่: สยองขวัญ')">
+                    <div class="text-4xl mb-3">👻</div>
+                    <h3 class="font-semibold text-slate-700">สยองขวัญ</h3>
+                </div>
+                <!-- Category 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center card-hover transition-all cursor-pointer" onclick="showMessage('กำลังเปิดหมวดหมู่: เทพนิยาย')">
+                    <div class="text-4xl mb-3">🧚</div>
+                    <h3 class="font-semibold text-slate-700">เทพนิยาย</h3>
+                </div>
+                <!-- Category 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center card-hover transition-all cursor-pointer" onclick="showMessage('กำลังเปิดหมวดหมู่: จิปาถะ')">
+                    <div class="text-4xl mb-3">🌈</div>
+                    <h3 class="font-semibold text-slate-700">จิปาถะ</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Story -->
+        <section>
+            <h2 class="text-2xl font-bold mb-6 flex items-center text-slate-800">
+                <i class="fa-solid fa-fire text-red-500 mr-3"></i> เรื่องแนะนำประจำสัปดาห์
+            </h2>
+            <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 flex flex-col md:flex-row group cursor-pointer hover:shadow-md transition-shadow" onclick="showMessage('กำลังโหลดเนื้อหา: บ้านร้างกลางป่า')">
+                <div class="md:w-1/2 relative overflow-hidden">
+                    <!-- Placeholder Image for "บ้านร้างกลางป่า" -->
+                    <img src="https://placehold.co/800x600/1e293b/94a3b8?text=บ้านร้างกลางป่า" alt="บ้านร้างกลางป่า ภาพปก" class="w-full h-64 md:h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                    <div class="text-xs font-bold text-red-500 tracking-wider uppercase mb-2">สยองขวัญ</div>
+                    <h3 class="text-3xl font-bold text-slate-800 mb-4 group-hover:text-primary transition-colors">"บ้านร้างกลางป่า"</h3>
+                    <p class="text-slate-500 mb-6 line-clamp-3">เมื่อกลุ่มเพื่อนวัยรุ่นตัดสินใจเข้าไปลองดีในบ้านร้างที่ลือกันว่ามีอาถรรพ์ซ่อนอยู่ลึกเข้าไปในป่าทึบ สิ่งที่พวกเขาพบเจอในคืนนั้นจะเปลี่ยนชีวิตพวกเขาไปตลอดกาล...</p>
+                    
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-gradient-to-tr from-primary to-secondary rounded-full flex items-center justify-center text-white font-bold text-lg mr-3 shadow-md">
+                                อ
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-slate-700">อภิชญา</p>
+                                <p class="text-xs text-slate-400">23 พฤษภาคม 2026</p>
+                            </div>
+                        </div>
+                        <button class="bg-slate-100 hover:bg-primary hover:text-white text-slate-700 px-6 py-2 rounded-full font-medium transition-colors duration-300">
+                            อ่านต่อ <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Articles -->
+        <section>
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold flex items-center text-slate-800">
+                    <i class="fa-solid fa-pen-nib text-secondary mr-3"></i> บทความล่าสุด
+                </h2>
+                <div id="loading-spinner" class="hidden text-primary">
+                    <i class="fa-solid fa-circle-notch fa-spin text-xl"></i>
+                </div>
+            </div>
+            <div id="latest-articles-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Article 1 -->
+                <div class="bg-white p-5 rounded-2xl flex items-center border border-slate-100 hover:border-primary hover:shadow-md transition-all cursor-pointer group" onclick="showMessage('กำลังโหลดเนื้อหา: เรื่องเล่าผีข้างโรงเรียน')">
+                    <div class="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-2xl mr-5 group-hover:bg-primary group-hover:text-white transition-colors">👻</div>
+                    <div class="flex-grow">
+                        <h4 class="font-semibold text-lg text-slate-800 group-hover:text-primary transition-colors">เรื่องเล่าผีข้างโรงเรียน</h4>
+                        <p class="text-sm text-slate-500">ตำนานสยองที่ถูกเล่าต่อกันมา...</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-primary"></i>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white p-5 rounded-2xl flex items-center border border-slate-100 hover:border-secondary hover:shadow-md transition-all cursor-pointer group" onclick="showMessage('กำลังโหลดเนื้อหา: เจ้าหญิงกับดอกกุหลาบสีเงิน')">
+                    <div class="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-2xl mr-5 group-hover:bg-secondary group-hover:text-white transition-colors">🧚</div>
+                    <div class="flex-grow">
+                        <h4 class="font-semibold text-lg text-slate-800 group-hover:text-secondary transition-colors">เจ้าหญิงกับดอกกุหลาบสีเงิน</h4>
+                        <p class="text-sm text-slate-500">นิทานก่อนนอนสำหรับเด็กน้อย</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-secondary"></i>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="bg-white p-5 rounded-2xl flex items-center border border-slate-100 hover:border-yellow-500 hover:shadow-md transition-all cursor-pointer group" onclick="showMessage('กำลังโหลดเนื้อหา: ความฮาในห้องประชุม')">
+                    <div class="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-2xl mr-5 group-hover:bg-yellow-500 group-hover:text-white transition-colors">😂</div>
+                    <div class="flex-grow">
+                        <h4 class="font-semibold text-lg text-slate-800 group-hover:text-yellow-600 transition-colors">ความฮาในห้องประชุม</h4>
+                        <p class="text-sm text-slate-500">รวมมิตรเรื่องเปิ่นๆ ในออฟฟิศ</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-yellow-500"></i>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="bg-white p-5 rounded-2xl flex items-center border border-slate-100 hover:border-green-500 hover:shadow-md transition-all cursor-pointer group" onclick="showMessage('กำลังโหลดเนื้อหา: วิธีปลูกผักหลังบ้าน')">
+                    <div class="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-2xl mr-5 group-hover:bg-green-500 group-hover:text-white transition-colors">🌱</div>
+                    <div class="flex-grow">
+                        <h4 class="font-semibold text-lg text-slate-800 group-hover:text-green-600 transition-colors">วิธีปลูกผักหลังบ้าน</h4>
+                        <p class="text-sm text-slate-500">เคล็ดลับสวนครัวฉบับมือใหม่</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-green-500"></i>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-auto text-center border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-center items-center mb-4 space-x-4">
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+            </div>
+            <p>© 2026 สารพัดเรื่อง โดย อภิชญา. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+
+    <!-- Add Article Modal -->
+    <div id="article-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-[100] px-4 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-6 md:p-8 w-full max-w-lg shadow-2xl transform scale-95 transition-transform duration-300" id="article-modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-800">เขียนบทความใหม่</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 focus:outline-none"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="article-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อเรื่อง</label>
+                    <input type="text" id="article-title" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" placeholder="ระบุชื่อเรื่อง">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">หมวดหมู่</label>
+                    <select id="article-category" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors bg-white">
+                        <option value="ตลก">😂 ตลก</option>
+                        <option value="สยองขวัญ">👻 สยองขวัญ</option>
+                        <option value="เทพนิยาย">🧚 เทพนิยาย</option>
+                        <option value="จิปาถะ">🌈 จิปาถะ</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">คำโปรย (สั้นๆ)</label>
+                    <textarea id="article-summary" required rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" placeholder="บรรยายเนื้อหาคร่าวๆ..."></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="w-full bg-primary hover:bg-violet-600 text-white font-medium py-3 rounded-xl transition-colors flex justify-center items-center mt-6">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> บันทึกบทความ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auth Modal (เข้าสู่ระบบ / สมัครสมาชิก) -->
+    <div id="auth-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-[100] px-4 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-6 md:p-8 w-full max-w-md shadow-2xl transform scale-95 transition-transform duration-300" id="auth-modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-800" id="auth-modal-title">เข้าสู่ระบบ</h3>
+                <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600 focus:outline-none"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            
+            <div class="flex justify-center mb-6 bg-slate-100 p-1 rounded-xl">
+                <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 text-sm font-medium rounded-lg bg-white shadow text-primary transition-all">เข้าสู่ระบบ</button>
+                <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 text-sm font-medium rounded-lg text-slate-500 hover:text-slate-700 transition-all">สมัครสมาชิก</button>
+            </div>
+
+            <form id="auth-form" class="space-y-4">
+                <div id="name-field" class="hidden">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อแสดงผล</label>
+                    <input type="text" id="auth-name" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary outline-none transition-colors" placeholder="ชื่อของคุณ">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">อีเมล</label>
+                    <input type="email" id="auth-email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary outline-none transition-colors" placeholder="your@email.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">รหัสผ่าน</label>
+                    <input type="password" id="auth-password" required minlength="6" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary outline-none transition-colors" placeholder="•••••••• (ขั้นต่ำ 6 ตัว)">
+                </div>
+                <button type="submit" id="auth-submit-btn" class="w-full bg-primary hover:bg-violet-600 text-white font-medium py-3 rounded-xl transition-colors mt-6">
+                    เข้าสู่ระบบ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-[100] px-4 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-6 md:p-8 w-full max-w-sm shadow-2xl transform scale-95 transition-transform duration-300" id="admin-modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-shield-halved text-red-500 mr-2"></i>สำหรับผู้ดูแล</h3>
+                <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 focus:outline-none"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="admin-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">รหัส PIN แอดมิน</label>
+                    <input type="password" id="admin-pin" required class="w-full px-4 py-3 text-center tracking-widest text-xl rounded-xl border border-slate-200 focus:border-red-500 outline-none transition-colors" placeholder="••••••">
+                </div>
+                <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white font-medium py-3 rounded-xl transition-colors mt-4">
+                    ยืนยัน
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Message Box (Notification Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 bg-slate-800 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center transition-all duration-300 pointer-events-none z-50">
+        <i class="fa-solid fa-circle-info text-primary mr-3 text-xl"></i>
+        <span id="toast-message" class="font-medium">ข้อความ</span>
+    </div>
+
+    <!-- Script functionality -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getDatabase, ref, push, set, remove, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB1OkkMCPNqxgpAIo5g_q54FfQ0I1l1NX0",
+            authDomain: "sarapadruang.firebaseapp.com",
+            databaseURL: "https://sarapadruang-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "sarapadruang",
+            storageBucket: "sarapadruang.firebasestorage.app",
+            messagingSenderId: "366221707937",
+            appId: "1:366221707937:web:fe3d2656677178c614bee0",
+            measurementId: "G-FLMM1EBS2V"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+
+        // State ตัวแปรเช็คสถานะการเข้าสู่ระบบและแอดมิน
+        let currentUser = null;
+        let isAdmin = false;
+
+        // Toggle mobile menu
+        window.toggleMobileMenu = function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        };
+
+        // Custom UI Notification Function (replaces alert)
+        let toastTimeout;
+        window.showMessage = function(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            
+            // Show toast
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            // Clear existing timeout
+            clearTimeout(toastTimeout);
+            
+            // Hide toast after 3 seconds
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        };
+
+        // Search logic
+        window.handleSearch = function() {
+            const input = document.getElementById('search-input').value.trim();
+            if(input) {
+                window.showMessage(`กำลังค้นหาเรื่องเกี่ยวกับ: "${input}"`);
+            } else {
+                window.showMessage(`กรุณาพิมพ์คำที่ต้องการค้นหา`);
+                document.getElementById('search-input').focus();
+            }
+        };
+
+        // Allow pressing Enter to search
+        document.getElementById('search-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                window.handleSearch();
+            }
+        });
+
+        // Category Styling config
+        const categoryConfig = {
+            'ตลก': { icon: '😂', colorClass: 'text-yellow-600', bgHover: 'group-hover:bg-yellow-500', borderHover: 'hover:border-yellow-500', textHover: 'group-hover:text-yellow-600', iconColor: 'group-hover:text-yellow-500' },
+            'สยองขวัญ': { icon: '👻', colorClass: 'text-primary', bgHover: 'group-hover:bg-primary', borderHover: 'hover:border-primary', textHover: 'group-hover:text-primary', iconColor: 'group-hover:text-primary' },
+            'เทพนิยาย': { icon: '🧚', colorClass: 'text-secondary', bgHover: 'group-hover:bg-secondary', borderHover: 'hover:border-secondary', textHover: 'group-hover:text-secondary', iconColor: 'group-hover:text-secondary' },
+            'จิปาถะ': { icon: '🌈', colorClass: 'text-green-600', bgHover: 'group-hover:bg-green-500', borderHover: 'hover:border-green-500', textHover: 'group-hover:text-green-600', iconColor: 'group-hover:text-green-500' }
+        };
+
+        // Modal Logic
+        const modal = document.getElementById('article-modal');
+        const modalContent = document.getElementById('article-modal-content');
+
+        window.openModal = function() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+        };
+
+        window.closeModal = function() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.getElementById('article-form').reset();
+            }, 300);
+        };
+
+        // ฟังก์ชันอัปเดตปุ่มต่างๆ บนเมนูบาร์ให้สัมพันธ์กับสถานะการล็อกอิน
+        const updateAuthUI = () => {
+            const deskContainer = document.getElementById('auth-desktop-section');
+            const mobContainer = document.getElementById('auth-mobile-section');
+            
+            if (currentUser) {
+                const userName = currentUser.displayName || currentUser.email.split('@')[0];
+                deskContainer.innerHTML = `
+                    <div class="flex items-center text-slate-700 font-medium mr-4">
+                        <i class="fa-solid fa-user-circle text-xl text-primary mr-2"></i> ${userName}
+                    </div>
+                    <button onclick="openModal()" class="bg-primary/10 text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-full font-medium transition-colors text-sm">
+                        <i class="fa-solid fa-pen mr-1"></i> เขียน
+                    </button>
+                    <button onclick="handleLogout()" class="text-slate-500 hover:text-red-500 transition-colors text-sm ml-2">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> ออก
+                    </button>
+                `;
+                mobContainer.innerHTML = `
+                    <div class="px-4 py-3 text-slate-700 font-medium flex items-center">
+                        <i class="fa-solid fa-user-circle text-xl text-primary mr-2"></i> ${userName}
+                    </div>
+                    <div class="px-4 py-2 space-y-2">
+                        <button onclick="openModal()" class="w-full bg-primary/10 text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-xl font-medium transition-colors text-sm text-center">
+                            <i class="fa-solid fa-pen mr-1"></i> เขียนบทความ
+                        </button>
+                        <button onclick="handleLogout()" class="w-full bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-500 px-4 py-2 rounded-xl font-medium transition-colors text-sm text-center">
+                            ออกจากระบบ
+                        </button>
+                    </div>
+                `;
+            } else {
+                let adminBtn = isAdmin ? 
+                    `<span class="text-red-500 font-bold text-sm mr-2 px-3 py-1 bg-red-50 rounded-full"><i class="fa-solid fa-shield"></i> Admin Mode</span>` : 
+                    `<button onclick="openAdminModal()" class="text-slate-400 hover:text-red-500 transition-colors text-sm mr-2"><i class="fa-solid fa-lock"></i> แอดมิน</button>`;
+                
+                deskContainer.innerHTML = `
+                    ${adminBtn}
+                    <button onclick="openAuthModal('login')" class="text-slate-600 hover:text-primary font-medium transition-colors text-sm mr-4">
+                        เข้าสู่ระบบ
+                    </button>
+                    <button onclick="openAuthModal('register')" class="bg-primary text-white hover:bg-violet-600 px-4 py-2 rounded-full font-medium transition-colors text-sm shadow-sm">
+                        สมัครสมาชิก
+                    </button>
+                `;
+                mobContainer.innerHTML = `
+                    <div class="px-4 py-2 space-y-2">
+                        <button onclick="openAuthModal('login')" class="w-full bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl font-medium transition-colors text-sm text-center">
+                            เข้าสู่ระบบ
+                        </button>
+                        <button onclick="openAuthModal('register')" class="w-full bg-primary text-white hover:bg-violet-600 px-4 py-2 rounded-xl font-medium transition-colors text-sm text-center">
+                            สมัครสมาชิก
+                        </button>
+                        ${!isAdmin ? `<button onclick="openAdminModal()" class="w-full text-slate-400 hover:text-red-500 px-4 py-2 text-sm text-center mt-2"><i class="fa-solid fa-lock"></i> โหมดแอดมิน</button>` : ''}
+                    </div>
+                `;
+            }
+        };
+
+        // ตรวจจับสถานะการล็อกอินแบบเรียลไทม์
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            updateAuthUI();
+        });
+
+        // จัดการ Auth Modal
+        let authMode = 'login';
+        window.openAuthModal = (mode = 'login') => {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-modal').classList.add('flex');
+            setTimeout(() => {
+                document.getElementById('auth-modal').classList.remove('opacity-0');
+                document.getElementById('auth-modal-content').classList.remove('scale-95');
+            }, 10);
+            window.switchAuthTab(mode);
+        };
+
+        window.closeAuthModal = () => {
+            document.getElementById('auth-modal').classList.add('opacity-0');
+            document.getElementById('auth-modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('auth-modal').classList.add('hidden');
+                document.getElementById('auth-modal').classList.remove('flex');
+                document.getElementById('auth-form').reset();
+            }, 300);
+        };
+
+        window.switchAuthTab = (mode) => {
+            authMode = mode;
+            const title = document.getElementById('auth-modal-title');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const nameField = document.getElementById('name-field');
+            const tabLogin = document.getElementById('tab-login');
+            const tabReg = document.getElementById('tab-register');
+
+            if (mode === 'login') {
+                title.textContent = 'เข้าสู่ระบบ';
+                submitBtn.textContent = 'เข้าสู่ระบบ';
+                nameField.classList.add('hidden');
+                document.getElementById('auth-name').required = false;
+                
+                tabLogin.classList.replace('text-slate-500', 'text-primary');
+                tabLogin.classList.add('bg-white', 'shadow');
+                tabReg.classList.replace('text-primary', 'text-slate-500');
+                tabReg.classList.remove('bg-white', 'shadow');
+            } else {
+                title.textContent = 'สมัครสมาชิกใหม่';
+                submitBtn.textContent = 'สมัครสมาชิก';
+                nameField.classList.remove('hidden');
+                document.getElementById('auth-name').required = true;
+
+                tabReg.classList.replace('text-slate-500', 'text-primary');
+                tabReg.classList.add('bg-white', 'shadow');
+                tabLogin.classList.replace('text-primary', 'text-slate-500');
+                tabLogin.classList.remove('bg-white', 'shadow');
+            }
+        };
+
+        // ส่งข้อมูลเข้าสู่ระบบ หรือ สมัครสมาชิก
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            const name = document.getElementById('auth-name').value;
+            const btn = document.getElementById('auth-submit-btn');
+            
+            const originalText = btn.textContent;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> กำลังประมวลผล...';
+            btn.disabled = true;
+
+            try {
+                if (authMode === 'register') {
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    await updateProfile(userCredential.user, { displayName: name });
+                    window.showMessage('🎉 สมัครสมาชิกสำเร็จ! ยินดีต้อนรับครับ');
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    window.showMessage('✅ เข้าสู่ระบบสำเร็จ!');
+                }
+                closeAuthModal();
+            } catch (error) {
+                console.error(error);
+                let msg = 'เกิดข้อผิดพลาด กรุณาลองใหม่';
+                if (error.code === 'auth/email-already-in-use') msg = 'อีเมลนี้ถูกใช้งานแล้ว';
+                if (error.code === 'auth/invalid-credential') msg = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+                if (error.code === 'auth/weak-password') msg = 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
+                window.showMessage('❌ ' + msg);
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // ออกจากระบบ
+        window.handleLogout = async () => {
+            try {
+                await signOut(auth);
+                isAdmin = false; // Reset admin state as well
+                window.showMessage('👋 ออกจากระบบเรียบร้อยแล้ว');
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        // จัดการ Modal แอดมิน
+        window.openAdminModal = () => {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            document.getElementById('admin-modal').classList.add('flex');
+            setTimeout(() => {
+                document.getElementById('admin-modal').classList.remove('opacity-0');
+                document.getElementById('admin-modal-content').classList.remove('scale-95');
+            }, 10);
+        };
+
+        window.closeAdminModal = () => {
+            document.getElementById('admin-modal').classList.add('opacity-0');
+            document.getElementById('admin-modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('admin-modal').classList.add('hidden');
+                document.getElementById('admin-modal').classList.remove('flex');
+                document.getElementById('admin-form').reset();
+            }, 300);
+        };
+
+        // ยืนยันรหัส PIN แอดมิน
+        document.getElementById('admin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin').value;
+            if (pin === "316447") {
+                isAdmin = true;
+                window.showMessage('🛡️ เข้าสู่โหมดแอดมินสำเร็จ!');
+                closeAdminModal();
+                updateAuthUI();
+                
+                // กระตุ้นให้โหลดบทความใหม่ เพื่อแสดงปุ่ม "ลบ" ให้แอดมิน
+                onValue(articlesRef, (snapshot) => {
+                    const data = snapshot.val();
+                    if (data) renderArticles(data);
+                }, { onlyOnce: true });
+            } else {
+                window.showMessage('❌ รหัส PIN ไม่ถูกต้อง!');
+            }
+        });
+
+        // ฟังก์ชันลบบทความ (เฉพาะแอดมิน)
+        window.deleteArticle = async (articleId, event) => {
+            event.stopPropagation(); // ป้องกันการคลิกซ้อนไปเปิดอ่านบทความ
+            try {
+                const articleRef = ref(db, `articles/${articleId}`);
+                await remove(articleRef);
+                window.showMessage('🗑️ ลบบทความเรียบร้อยแล้ว');
+            } catch (error) {
+                console.error(error);
+                window.showMessage('❌ เกิดข้อผิดพลาด ไม่สามารถลบได้');
+            }
+        };
+
+        // อัปเดต UI ครั้งแรกที่โหลดหน้า
+        updateAuthUI();
+
+        // Fetch Articles from Firebase RTDB (Realtime Listener)
+        const articlesRef = ref(db, 'articles');
+        const spinner = document.getElementById('loading-spinner');
+        
+        onValue(articlesRef, (snapshot) => {
+            if(spinner) spinner.classList.add('hidden');
+            const data = snapshot.val();
+            
+            if (data) {
+                renderArticles(data);
+            } else {
+                const container = document.getElementById('latest-articles-container');
+                if (container) container.innerHTML = '<div class="col-span-full text-center py-8 text-slate-500">ยังไม่มีบทความ เริ่มเขียนบทความแรกของคุณเลย!</div>';
+            }
+        }, (error) => {
+            console.error("Firebase read error:", error);
+            if(spinner) spinner.classList.add('hidden');
+            window.showMessage('เกิดข้อผิดพลาดในการโหลดข้อมูล');
+        });
+
+        // Render Articles to DOM
+        function renderArticles(articlesData) {
+            const container = document.getElementById('latest-articles-container');
+            if (!container) return;
+            
+            container.innerHTML = ''; 
+            
+            const articlesArray = Object.keys(articlesData).map(key => ({
+                id: key,
+                ...articlesData[key]
+            })).reverse(); // เรียงจากล่าสุดไปเก่าสุด
+
+            articlesArray.forEach(article => {
+                const conf = categoryConfig[article.category] || categoryConfig['จิปาถะ'];
+                const authorName = article.authorName || 'ผู้เยี่ยมชม';
+                const dateStr = article.createdAt ? new Date(article.createdAt).toLocaleDateString('th-TH', {day:'numeric', month:'short', year:'numeric'}) : '';
+                
+                // แสดงปุ่มลบ เฉพาะตอนที่อยู่ในโหมด Admin เท่านั้น
+                let deleteBtnHTML = isAdmin ? 
+                    `<button onclick="deleteArticle('${article.id}', event)" class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center bg-red-50 text-red-400 rounded-full hover:bg-red-500 hover:text-white transition-colors shadow-sm z-10"><i class="fa-solid fa-trash-can text-xs"></i></button>` : '';
+                
+                const articleHTML = `
+                    <div class="relative bg-white p-5 rounded-2xl flex items-center border border-slate-100 ${conf.borderHover} hover:shadow-md transition-all cursor-pointer group" onclick="showMessage('กำลังโหลดเนื้อหา: ${article.title}')">
+                        ${deleteBtnHTML}
+                        <div class="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-2xl mr-5 transition-colors ${conf.bgHover} group-hover:text-white flex-shrink-0">${conf.icon}</div>
+                        <div class="flex-grow min-w-0 pr-4">
+                            <h4 class="font-semibold text-lg text-slate-800 transition-colors truncate ${conf.textHover}">${article.title}</h4>
+                            <p class="text-sm text-slate-500 line-clamp-1 mb-1">${article.summary}</p>
+                            <div class="flex items-center text-xs text-slate-400 mt-2">
+                                <i class="fa-solid fa-pen-nib mr-1 text-slate-300"></i> <span class="truncate max-w-[100px] mr-3 font-medium">${authorName}</span>
+                                <i class="fa-regular fa-clock mr-1 text-slate-300"></i> <span>${dateStr}</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-300 transition-colors ${conf.iconColor} hidden md:block"></i>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', articleHTML);
+            });
+        }
+
+        // Submit Form using Firebase SDK
+        document.getElementById('article-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // ตรวจสอบสิทธิ์ว่าได้เข้าสู่ระบบหรือยัง
+            if (!currentUser && !isAdmin) {
+                window.showMessage('⚠️ กรุณาเข้าสู่ระบบก่อนเขียนบทความ');
+                window.closeModal();
+                window.openAuthModal('login');
+                return;
+            }
+            
+            const btn = document.getElementById('submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> กำลังบันทึก...';
+            btn.disabled = true;
+
+            const newArticle = {
+                title: document.getElementById('article-title').value.trim(),
+                category: document.getElementById('article-category').value,
+                summary: document.getElementById('article-summary').value.trim(),
+                createdAt: new Date().toISOString(),
+                // บันทึกข้อมูลผู้เขียนลงไปด้วย
+                authorUid: currentUser ? currentUser.uid : 'admin',
+                authorName: currentUser ? (currentUser.displayName || currentUser.email.split('@')[0]) : 'ผู้ดูแลระบบ'
+            };
+
+            try {
+                // Push creates a new unique key in the 'articles' node
+                const newArticleRef = push(articlesRef);
+                await set(newArticleRef, newArticle);
+                
+                window.showMessage('บันทึกบทความสำเร็จ! 🎉');
+                window.closeModal();
+                // No need to call fetchArticles manually, onValue handles UI updates automatically!
+            } catch (error) {
+                console.error("Error saving article:", error);
+                window.showMessage('เกิดข้อผิดพลาดในการบันทึกข้อมูล ลองเช็คสิทธิ์ใน Firebase Database ดูนะครับ');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
